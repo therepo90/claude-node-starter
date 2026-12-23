@@ -1,0 +1,34 @@
+{
+  "name": "claude-node-starter",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "A Node.js + TypeScript service template for teams that work with Claude Code: rules, skills, hooks, a reviewer, an MCP server and safe permissions, all tested.",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "up": "node scripts/up.mjs",
+    "dev": "node --env-file=.env --watch-path=src src/main.ts",
+    "start": "node dist/main.js",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\" \"mcp/**/*.test.ts\" \".claude/**/*.test.ts\"",
+    "test:db": "node --env-file=.env --test \"src/**/*.db.test.ts\"",
+    "test:file": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "pg-boss": "^12.43.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^6.0.3"
+  }
+}
