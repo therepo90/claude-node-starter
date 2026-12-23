@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "PowerShell(npm test)",
+      "Bash(npm run typecheck)",
+      "PowerShell(npm run typecheck)",
+      "Bash(npm run build)",
+      "PowerShell(npm run build)",
+      "Bash(npm run test:file *)",
+      "PowerShell(npm run test:file *)",
+      "mcp__service__list_endpoints",
+      "mcp__service__database_schema",
+      "mcp__service__queue_state",
+      "mcp__service__recent_errors"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "PowerShell(git commit *)",
+      "Bash(git push *)",
+      "PowerShell(git push *)",
+      "Bash(npm install *)",
+      "PowerShell(npm install *)",
+      "Bash(npm publish *)",
+      "PowerShell(npm publish *)",
+      "Bash(docker compose down *)",
+      "PowerShell(docker compose down *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.main.ts"
+            ],
+            "timeout": 15,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/check.main.ts"
+            ],
+            "timeout": 90
+          }
+        ]
+      }
+    ]
+  }
+}
